@@ -154,7 +154,7 @@ pub fn balance2() {
                 } else {
                     // Spawning turn.
                     scheduler.push_to_queue(Thread::new("task"));
-                    let s = turn.load() * (MAX_CPU - 1) + (MAX_CPU - 1);
+                    let s = (i + 1) * (MAX_CPU - 1);
 
                     // Ensure tasks are consumed before proceeding.
                     loop {

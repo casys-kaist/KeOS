@@ -68,10 +68,15 @@
                 "userprog::sys_stderr": {},
                 "userprog::sys_pipe": {},
                 "userprog::mm_mmap": {},
+                "userprog::mm_mmap_error_bad_addr": {},
+                "userprog::mm_mmap_error_bad_fd": {},
                 "userprog::mm_mmap_error_protection": {},
                 "userprog::mm_mmap_error_protection_exec": {},
                 "userprog::mm_munmap": {},
-                "userprog::mm_munmap_error": {},
+                "userprog::mm_munmap2": {},
+                "userprog::mm_munmap_error_bad_addr": {},
+                "userprog::mm_munmap_error_double_free": {},
+                "userprog::mm_munmap_error_unaligned": {},
                 "userprog::mm_exit_cleanup_stress": {
                     "timeout": 240
                 },

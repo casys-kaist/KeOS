@@ -139,6 +139,17 @@ pub fn mm_mmap() {
     run_elf("mm_mmap");
 }
 
+#[stdin(b"KeOS is fun!")]
+pub fn mm_mmap_error_bad_addr() {
+    assert_eq!(run_elf("mm_mmap_error_bad_addr"), 0);
+}
+
+#[stdin(b"")]
+#[assert_output(b"success ")]
+pub fn mm_mmap_error_bad_fd() {
+    run_elf("mm_mmap_error_bad_fd");
+}
+
 pub fn mm_mmap_error_protection() {
     assert_eq!(run_elf("mm_mmap_error_protection"), -1);
 }
@@ -155,8 +166,26 @@ pub fn mm_munmap() {
 
 #[stdin(b"")]
 #[assert_output(b"success ")]
-pub fn mm_munmap_error() {
-    run_elf("mm_munmap_error");
+pub fn mm_munmap2() {
+    run_elf("mm_munmap2");
+}
+
+#[stdin(b"")]
+#[assert_output(b"success ")]
+pub fn mm_munmap_error_bad_addr() {
+    run_elf("mm_munmap_error_bad_addr");
+}
+
+#[stdin(b"")]
+#[assert_output(b"success ")]
+pub fn mm_munmap_error_double_free() {
+    run_elf("mm_munmap_error_double_free");
+}
+
+#[stdin(b"")]
+#[assert_output(b"success ")]
+pub fn mm_munmap_error_unaligned() {
+    run_elf("mm_munmap_error_unaligned");
 }
 
 pub fn mm_exit_cleanup_stress() {
